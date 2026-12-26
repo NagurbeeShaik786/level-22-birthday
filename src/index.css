@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #08090B;
+  --color-charcoal: #111318;
+  --color-burgundy: #3B1827;
+  --color-rose: #C58B9A;
+  --color-gold: #D6B77A;
+  --color-warm-white: #F4F1ED;
+  --color-nvidia: #76B900;
+  --color-stark-red: #B51F2B;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-handwritten: "Caveat", "Cormorant Garamond", cursive;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tech: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #08090B;
+    color: #F4F1ED;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #08090B;
+    color: #F4F1ED;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08090B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(214, 183, 122, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(214, 183, 122, 0.55);
+  }
+}
+
+/* Premium Glassmorphism Tokens */
+.glass-panel {
+  background: rgba(12, 10, 15, 0.36);
+  backdrop-filter: blur(20px) saturate(126%);
+  -webkit-backdrop-filter: blur(20px) saturate(126%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glass-panel-strong {
+  background: rgba(14, 11, 18, 0.56);
+  backdrop-filter: blur(24px) saturate(132%);
+  -webkit-backdrop-filter: blur(24px) saturate(132%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 18px 52px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Tailored Glass Families per Section Mood */
+.glass-dark {
+  background: linear-gradient(
+    155deg,
+    rgba(16, 17, 24, 0.58) 0%,
+    rgba(9, 10, 14, 0.64) 100%
+  );
+  backdrop-filter: blur(22px) saturate(128%);
+  -webkit-backdrop-filter: blur(22px) saturate(128%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-burgundy {
+  background: linear-gradient(
+    155deg,
+    rgba(59, 24, 39, 0.52) 0%,
+    rgba(18, 9, 14, 0.58) 100%
+  );
+  backdrop-filter: blur(24px) saturate(132%);
+  -webkit-backdrop-filter: blur(24px) saturate(132%);
+  border: 1px solid rgba(214, 183, 122, 0.22);
+  box-shadow:
+    0 22px 64px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 48px rgba(214, 183, 122, 0.04);
+}
+
+.glass-stark {
+  background: linear-gradient(
+    150deg,
+    rgba(181, 31, 43, 0.14) 0%,
+    rgba(14, 10, 13, 0.62) 55%,
+    rgba(214, 183, 122, 0.08) 100%
+  );
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgba(214, 183, 122, 0.26);
+  box-shadow:
+    0 18px 52px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-neutral {
+  background: linear-gradient(
+    160deg,
+    rgba(244, 241, 237, 0.085) 0%,
+    rgba(18, 17, 21, 0.58) 100%
+  );
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Delicate Cinematic Section Divider */
+.section-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 183, 122, 0.18) 28%,
+    rgba(244, 241, 237, 0.22) 50%,
+    rgba(197, 139, 154, 0.18) 72%,
+    transparent 100%
+  );
+}
+
+/* Balanced Editorial Headings */
+h1, h2 {
+  text-wrap: balance;
+}
+
+/* Global Persistent Background Photograph Positioning */
+.global-bg-img {
+  object-fit: cover;
+  object-position: 55% 36%;
+  animation: globalBgBreath 42s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .global-bg-img {
+    object-position: 52% 28%;
+  }
+  .glass-panel {
+    backdrop-filter: blur(12px) saturate(118%);
+    -webkit-backdrop-filter: blur(12px) saturate(118%);
+  }
+  .glass-panel-strong {
+    backdrop-filter: blur(14px) saturate(122%);
+    -webkit-backdrop-filter: blur(14px) saturate(122%);
+  }
+  .glass-dark,
+  .glass-burgundy,
+  .glass-stark,
+  .glass-neutral {
+    backdrop-filter: blur(12px) saturate(118%);
+    -webkit-backdrop-filter: blur(12px) saturate(118%);
+  }
+}
+
+@keyframes globalBgBreath {
+  0%, 100% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+.global-frosted-veil {
+  transition: background 1.1s ease, backdrop-filter 0.9s ease, -webkit-backdrop-filter 0.9s ease;
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(214, 183, 122, 0.38);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-button:hover {
+  background: rgba(214, 183, 122, 0.14);
+  border-color: rgba(214, 183, 122, 0.72);
+  box-shadow: 0 12px 40px rgba(214, 183, 122, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Text Gradients */
+.text-gold-shimmer {
+  background: linear-gradient(
+    115deg,
+    #f4f1ed 0%,
+    #d6b77a 32%,
+    #f6e5bf 50%,
+    #c58b9a 72%,
+    #f4f1ed 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 9s ease-in-out infinite;
+}
+
+.text-stark-gradient {
+  background: linear-gradient(120deg, #f4f1ed 0%, #d6b77a 42%, #e04f5b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmerFlow {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Audio Equalizer Bars */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 1.1s ease-in-out infinite;
+}
+
+/* Iron Man Reactor Rotations */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.spin-medium {
+  animation: spinSlow 14s linear infinite;
+}
+
+.spin-reverse {
+  animation: spinReverse 20s linear infinite;
+}
+
+/* Scanning Line for Iron Man HUD */
+@keyframes scanVertical {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.hud-scanline {
+  animation: scanVertical 6s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gold-shimmer,
+  .eq-bar,
+  .spin-slow,
+  .spin-medium,
+  .spin-reverse,
+  .hud-scanline,
+  .global-bg-img {
+    animation: none !important;
+  }
+}

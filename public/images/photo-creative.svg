@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#1E1820"/>
+      <stop offset="48%" stop-color="#0E0D11"/>
+      <stop offset="100%" stop-color="#060709"/>
+    </radialGradient>
+    <linearGradient id="beamIn" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#FFF7E2" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFF7E2" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#F6E5BF" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="rayGold" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#FFE6A8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D6B77A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rayRose" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#E2A4B5" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#9A3651" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rayBlue" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#9CC5FF" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#3B69C4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="prismFaceA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#D6B77A" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0E0D11" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="prismFaceB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C58B9A" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="sphereGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF5DE" stop-opacity="0.55"/>
+      <stop offset="28%" stop-color="#D6B77A" stop-opacity="0.2"/>
+      <stop offset="68%" stop-color="#3B1827" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#08090B" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bg)"/>
+
+  <!-- Atmospheric Dark Studio Slate Surface -->
+  <path d="M0 785 L900 785 L900 1200 L0 1200 Z" fill="#09090C"/>
+  <line x1="0" y1="785" x2="900" y2="785" stroke="#D6B77A" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Soft Backlight Halo -->
+  <circle cx="448" cy="548" r="240" fill="#D6B77A" opacity="0.12" filter="url(#glow)"/>
+  <circle cx="520" cy="600" r="190" fill="#C58B9A" opacity="0.1" filter="url(#glow)"/>
+
+  <!-- Incoming Pure Beam -->
+  <polygon points="0,420 355,542 350,558 0,445" fill="url(#beamIn)" opacity="0.88"/>
+  <polygon points="0,405 358,538 348,566 0,468" fill="#FFF2D0" opacity="0.16" filter="url(#glow)"/>
+
+  <!-- Refracted Optical Spectrum Rays -->
+  <polygon points="528,538 900,455 900,520 536,558" fill="url(#rayGold)" filter="url(#soft)"/>
+  <polygon points="534,552 900,518 900,602 544,578" fill="url(#rayRose)" filter="url(#soft)"/>
+  <polygon points="540,568 900,598 900,706 548,596" fill="url(#rayBlue)" filter="url(#soft)"/>
+
+  <!-- Surface Reflections of Spectrum -->
+  <ellipse cx="705" cy="845" rx="190" ry="26" fill="#C58B9A" opacity="0.18" filter="url(#glow)"/>
+  <ellipse cx="645" cy="825" rx="140" ry="18" fill="#D6B77A" opacity="0.2" filter="url(#glow)"/>
+
+  <!-- Glass Optical Prism -->
+  <g>
+    <!-- Soft Ground Shadow -->
+    <ellipse cx="442" cy="792" rx="170" ry="22" fill="#000000" opacity="0.72" filter="url(#glow)"/>
+    <!-- Back Face -->
+    <polygon points="440,348 615,786 270,786" fill="url(#prismFaceA)" stroke="#F4F1ED" stroke-opacity="0.28" stroke-width="1.4"/>
+    <!-- Left Refracting Facet -->
+    <polygon points="440,348 440,786 270,786" fill="url(#prismFaceB)"/>
+    <!-- Internal Caustic Light Line -->
+    <polygon points="355,546 536,544 544,580 350,558" fill="#FFF7DF" opacity="0.24" filter="url(#soft)"/>
+    <!-- Crisp Glass Edge Highlights -->
+    <line x1="440" y1="348" x2="270" y2="786" stroke="#FFF4D8" stroke-opacity="0.52" stroke-width="1.8"/>
+    <line x1="440" y1="348" x2="615" y2="786" stroke="#D6B77A" stroke-opacity="0.45" stroke-width="1.4"/>
+    <line x1="440" y1="348" x2="440" y2="786" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+    <line x1="270" y1="786" x2="615" y2="786" stroke="#D6B77A" stroke-opacity="0.32" stroke-width="1.4"/>
+  </g>
+
+  <!-- Companion Crystal Sphere -->
+  <g>
+    <ellipse cx="268" cy="836" rx="78" ry="12" fill="#000000" opacity="0.78" filter="url(#soft)"/>
+    <circle cx="268" cy="762" r="72" fill="url(#sphereGrad)" stroke="#F4F1ED" stroke-opacity="0.32" stroke-width="1.2"/>
+    <ellipse cx="242" cy="734" rx="22" ry="11" transform="rotate(-28 242 734)" fill="#FFFFFF" opacity="0.42" filter="url(#soft)"/>
+    <path d="M228 802 Q268 824 310 798" fill="none" stroke="#D6B77A" stroke-opacity="0.4" stroke-width="2" filter="url(#soft)"/>
+  </g>
+
+  <!-- Floating Illuminated Dust Bokeh -->
+  <g fill="#F6E5BF">
+    <circle cx="152" cy="488" r="2.2" opacity="0.65"/>
+    <circle cx="220" cy="472" r="1.4" opacity="0.5"/>
+    <circle cx="288" cy="526" r="1.8" opacity="0.72"/>
+    <circle cx="624" cy="512" r="2.4" opacity="0.58"/>
+    <circle cx="688" cy="568" r="1.6" opacity="0.65"/>
+    <circle cx="764" cy="610" r="2.8" opacity="0.35" filter="url(#soft)"/>
+    <circle cx="590" cy="620" r="1.5" opacity="0.6"/>
+    <circle cx="496" cy="410" r="2.0" opacity="0.28"/>
+    <circle cx="348" cy="342" r="1.6" opacity="0.25"/>
+  </g>
+
+  <!-- Subtle Film Grain -->
+  <rect width="900" height="1200" filter="url(#grain)"/>
+</svg>
